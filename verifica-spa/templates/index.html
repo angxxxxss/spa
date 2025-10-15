@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Trainer Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>🧠 ML Trainer con Flask</h1>
+
+    <section>
+        <h2>📂 Carica Dataset</h2>
+        <input type="file" id="datasetFile" accept=".json,.csv">
+        <button id="uploadBtn">Carica Dataset</button>
+    </section>
+
+    <section id="previewSection" style="display:none;">
+        <h2>📊 Anteprima dati</h2>
+        <table id="previewTable"></table>
+    </section>
+
+    <section id="trainSection" style="display:none;">
+        <h2>⚙️ Seleziona algoritmo</h2>
+        <select id="algorithmSelect">
+            <option value="">-- Seleziona --</option>
+            <option>Logistic Regression</option>
+            <option>Decision Tree</option>
+            <option>Random Forest</option>
+            <option>KNN</option>
+        </select>
+        <button id="trainBtn">🚀 Addestra modello</button>
+    </section>
+
+    <section id="resultsSection" style="display:none;">
+        <h2>📈 Risultati</h2>
+        <h3>Iperparametri migliori</h3>
+        <pre id="bestParams"></pre>
+        <h3>Classification Report</h3>
+        <pre id="classReport"></pre>
+        <h3>Confusion Matrix</h3>
+        <pre id="confMatrix"></pre>
+        <a id="downloadLink" href="/download_model">📥 Scarica modello</a>
+    </section>
+
+    <section id="predictSection" style="display:none;">
+        <h2>🔍 Testa il modello</h2>
+        <p>Inserisci numeri separati da virgola (nel medesimo ordine delle feature di training):</p>
+        <input type="text" id="inputValues" placeholder="Esempio: 25, 1.75, 2, 1, 0" style="width:300px;">
+        <button id="predictBtn">🔮 Predici</button>
+        <pre id="predictOutput"></pre>
+    </section>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
